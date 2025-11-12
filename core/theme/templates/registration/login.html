@@ -1,0 +1,133 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% tailwind_css %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Hub</title> 
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/KRA LOGO.svg' %}">
+</head>
+<body>
+    <div class="flex h-screen w-full items-center justify-center bg-gray-900 bg-cover bg-no-repeat" style="">
+    
+    <div class="
+        rounded-3xl 
+        bg-white/10 
+        backdrop-blur-xl 
+        px-16 py-12 
+        shadow-2xl 
+        max-sm:px-8 
+        border border-white/20 
+        transition-all 
+        duration-500 
+        hover:shadow-white/30 
+        hover:bg-white/15
+    ">
+        <div class="text-white">
+        <div class="mb-8 flex flex-col items-center">
+            <img class="w-20 h-20" src="{% static 'images/KRA LOGO.svg' %}"  alt="logo">
+            <h1 class="mb-2 text-3xl font-bold mt-2 text-shadow-lg"></h1>
+            <span class="text-white/80 text-lg">Login</span>
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+            
+            {# --- IMPORTANT: Display Non-Field Errors (e.g., "Invalid Credentials") --- #}
+            {% if form.non_field_errors %}
+                <div class="mb-4 p-3 bg-red-600 rounded-lg text-white font-semibold">
+                    {% for error in form.non_field_errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {# --- Username/Staff No Field (Assumes the first field is 'username') --- #}
+            <div class="mb-6 text-lg">
+                <input 
+                    class="
+                        w-full
+                        rounded-full 
+                        bg-black/20 
+                        border border-white/30 
+                        px-6 py-3 
+                        text-center 
+                        text-inherit 
+                        placeholder-white/70 
+                        shadow-inner 
+                        outline-none 
+                        backdrop-blur-sm 
+                        focus:ring-2 
+                        focus:ring-white/50 
+                        transition 
+                        duration-300
+                    " 
+                    type="text" 
+                    name="{{ form.username.name }}" 
+                    id="{{ form.username.id_for_label }}"
+                    placeholder="Staff no"
+                    value="{{ form.username.value|default:'' }}"
+                />
+                {# Display field specific errors #}
+                {% for error in form.username.errors %}
+                    <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+            
+            {# --- Password Field --- #}
+            <div class="mb-8 text-lg">
+                <input 
+                    class="
+                        w-full
+                        rounded-full 
+                        bg-black/20 
+                        border border-white/30 
+                        px-6 py-3 
+                        text-center 
+                        text-inherit 
+                        placeholder-white/70 
+                        shadow-inner 
+                        outline-none 
+                        backdrop-blur-sm 
+                        focus:ring-2 
+                        focus:ring-white/50 
+                        transition 
+                        duration-300
+                    " 
+                    type="password" 
+                    name="{{ form.password.name }}" 
+                    id="{{ form.password.id_for_label }}"
+                    placeholder="*********"
+                />
+                {# Display field specific errors #}
+                {% for error in form.password.errors %}
+                    <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="mt-8 flex justify-center text-lg">
+            <button 
+                type="submit" 
+                class="
+                    rounded-full 
+                    bg-red-800
+                    hover:bg-red-500
+                    px-12 py-3 
+                    text-white 
+                    shadow-xl 
+                    backdrop-blur-sm 
+                    transition-all 
+                    duration-500 
+                    uppercase 
+                    font-bold
+                "
+            >
+                Login
+            </button>
+            </div>
+        </form>
+        </div>
+    </div>
+    </div>
+</body>
+</html>
